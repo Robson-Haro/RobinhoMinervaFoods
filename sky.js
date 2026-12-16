@@ -45,5 +45,5 @@ function drawEarth(){
  let [x,y,z]=project(.19,-.391,.92);if(z>0){g.fillStyle='#e25159';g.beginPath();g.arc(x,y,10,0,6.29);g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.stroke();g.beginPath();g.arc(x,y,18+6*Math.sin(rot*18),0,6.29);g.stroke()}
 }
 resize();addEventListener('resize',resize)
-function frame(ms){if(ms-last>=32){let dt=Math.min(.08,(ms-last)/1000);last=ms;if(current===0)drawSky(dt,ms/1000);if(current===1){rot=.51*Math.sin(ms*.00027);drawEarth()}}requestAnimationFrame(frame)}
+function frame(ms){if(ms-last>=32){let dt=Math.min(.08,(ms-last)/1000);last=ms;if(current===0)drawSky(dt,ms/1000);if(current===1&&!busy){rot=.51*Math.sin(ms*.00027);drawEarth()}}requestAnimationFrame(frame)}
 if(!reduce)requestAnimationFrame(frame)

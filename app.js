@@ -26,7 +26,7 @@ function swoosh(){if(!audio||!window.AudioContext)return;ctx=ctx||new AudioConte
 function go(i){
  if(busy)return;i=(i+pages.length)%pages.length
  const jump=()=>pages[i].scrollIntoView({behavior:reduce?'instant':'smooth',block:'start'})
- if(current===1&&i===2&&!reduce){busy=true;swoosh();pages[1].classList.add('zoom');setTimeout(jump,1010);setTimeout(()=>{pages[1].classList.remove('zoom');busy=false},1840)}else jump()
+ if(current===1&&i===2&&!reduce){busy=true;swoosh();pages[1].classList.add('zoom');setTimeout(()=>{pages[i].scrollIntoView({behavior:'instant',block:'start'});sync()},1170);setTimeout(()=>{pages[1].classList.remove('zoom');busy=false},1350)}else jump()
 }
 function sync(){
  let i=pages.findLastIndex(el=>el.getBoundingClientRect().top<=innerHeight*.46);i=Math.max(0,i)
