@@ -22,3 +22,33 @@ dialog{background:#102c43f7;color:white;max-width:min(94vw,30rem);padding:1.6rem
 #replay{position:absolute;bottom:1.35rem;left:3vw;background:#071b32dc;color:white;border:1px solid #ffffff80;font-size:.84rem;min-height:2.4rem;padding:.45rem 1rem}
 #replay:hover{background:#264962}
 @media(max-width:600px){#replay{font-size:.75rem;max-width:48vw}.celebrate{margin-top:.4rem}}
+#entregas{padding:4.35rem 5.2vw 4rem}
+.numbers{display:grid;align-items:center;grid-template-columns: .76fr 1.24fr;gap:3.4vw}
+.numbers h2{font-size:3.3rem}
+.numbers article p{font-size:1.04rem}
+.dashboard{background-color:#ffffff54;padding:1.35rem 1.65rem;font-size:1rem;line-height:1.32;min-width:0}
+.dashboard strong{font-size:1.11rem;letter-spacing:-.025em}
+.dashboard .row{min-height:1.8rem}
+.counts,.calc{display:flex;align-items:flex-start;justify-content:space-between;text-align:center;font-size:.88rem}
+.counts{margin:1rem 0 1.3rem}
+.counts div{width:33.33%}
+.counts div+div{border-left:1px solid #16374f38}
+.counts b,.calc b{display:block;line-height:1.1;font-size:2.12rem;letter-spacing:-.04em;margin-bottom:.14rem}
+.dashboard table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;text-align:right}
+.dashboard :is(td,th){padding:.64rem .12rem;border-top:1px solid #17374f30}
+.dashboard th:first-child{text-align:left}
+.dashboard thead{font-size:.81rem;color:#385970}
+.dashboard td:nth-child(3){font-weight:bold}
+.dashboard td:last-child{color:#a42d40;font-weight:bold}
+.workload{margin-top:.6rem;padding-top:1rem;border-top:1px solid #17374f40}
+.workload p{font-size:.91rem;line-height:1.34;margin:.48rem 0}
+.calc{margin:1.05rem 0 .76rem;gap:.16rem}
+.calc div{width:30%}
+.calc b{font-size:1.64rem}
+.calc span{font-size:1.55rem;color:#8e3444}
+#days{font-weight:bold;text-align:center;margin:.3rem 0 0}
+dialog{max-height:92svh;overflow:auto}
+dialog h3{margin:0 0 .6rem}
+@media(max-width:960px){.numbers{grid-template-columns:1fr;gap:1rem}.numbers h2{font-size:2.4rem}#entregas{padding:5rem 5vw}.dashboard{padding:1.2rem}.dashboard table{font-size:.85rem}}
+@media(max-width:560px){.dashboard{padding:1rem .72rem}.dashboard :is(td,th){font-size:clamp(11px,3.24vw,15px);padding:.64rem .12rem}.dashboard strong{font-size:1rem}.counts b{font-size:1.55rem}.counts,.calc{font-size:clamp(11px,3.1vw,15px)}.calc b{font-size:clamp(15px,4.45vw,21px)}.calc span{font-size:1rem}.workload p{font-size:.9rem}.calc div{width:31%}}
+@media(max-width:960px){.dashboard{scroll-margin-bottom:5rem}body:has(#entregas.shown) footer{bottom:0;right:0;width:100%;border-radius:0;justify-content:center;gap:1rem;height:2.65rem}}

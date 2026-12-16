@@ -61,13 +61,33 @@ addEventListener('wheel',e=>{if(reduce||e.ctrlKey||$('dialog').open||innerWidth<
  if(dir>0&&r.bottom>innerHeight+3||dir<0&&r.top< -3)return
  e.preventDefault();total+=e.deltaY;if(Math.abs(total)>38){total=0;lock=performance.now()+950;go(Math.max(0,Math.min(8,current+dir)))}
 },{passive:false})
-const labels=['Vagas trabalhadas','Vagas de liderança','Média de entrevistas','Horas trabalhadas'],key='hub-indicadores-26',dlg=$('dialog')
-let nums=[];try{nums=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
-let params=new URLSearchParams(location.hash.slice(1))
-labels.forEach((l,i)=>{let label=document.createElement('label');label.className='row';label.textContent=l;let input=document.createElement('input');input.inputMode='decimal';input.maxLength=10;input.pattern='[0-9., ]*';input.value=(params.get('n'+i)??nums[i]??'').replace(/[^0-9., ]/g,'').slice(0,10);label.append(input);$('#fields').append(label)})
-function render(){nums=all('input').map(x=>x.value.trim());$('#stats').replaceChildren();labels.forEach((l,i)=>{let d=document.createElement('div'),b=document.createElement('b');b.textContent=nums[i]||'—';d.append(b,l);$('#stats').append(d)})}
-render();$('#edit').onclick=()=>{all('input').forEach((x,i)=>x.value=nums[i]);$('output').textContent='';dlg.showModal()}
-function save(){render();try{localStorage.setItem(key,JSON.stringify(nums))}catch{}let a=new URLSearchParams();nums.forEach((n,i)=>a.set('n'+i,n));return location.href.split('#')[0]+'#'+a}
-$('form').onsubmit=e=>{e.preventDefault();let url=save();if(params.has('n0'))history.replaceState(null,'',url);dlg.close()}
+
+const labels=['Vagas trabalhadas','Vagas fechadas','Vagas de liderança','Entrevistas por vaga','Minutos por entrevista','SLA anterior (dias)','SLA atual (dias)','No prazo antes (%)','No prazo hoje (%)']
+const defaults=[440,300,50,10,45,45,29,39,72],key='hub-dados-2026-v2',dlg=$('dialog')
+let nums=[]
+try{nums=JSON.parse(localStorage.getItem(key)||'[]')||[]}catch{}
+const params=new URLSearchParams(location.hash.slice(1))
+labels.forEach((l,i)=>{
+ const label=document.createElement('label');label.className='row';label.textContent=l
+ const input=document.createElement('input');input.type='number';input.required=true;input.min=i>=7?0:1;input.max=i>=7?100:i===4?1440:999999
+ const n=Number(params.get('hub'+i)??nums[i]??defaults[i])
+ input.value=Number.isInteger(n)&&n>=+input.min&&n<=+input.max?n:defaults[i]
+ label.append(input);$('#fields').append(label)
+})
+const fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2})
+function render(){
+ nums=all('#fields input').map(x=>Number(x.value))
+ const [worked,closed,leaders,rate,min,a,b,c,d]=nums,people=closed*rate,minutes=people*min,days=Math.floor(minutes/480),h=Math.floor(minutes%480/60),m=minutes%60
+ const delta=n=>(n<0?'−':n>0?'+':'')+fmt(Math.abs(n))
+ const fields={openings:'+'+fmt(worked),closed:'+'+fmt(closed),leaders:'+'+fmt(leaders),sla0:a+' dias',sla1:b+' dias',slaDiff:delta(b-a)+' dias',pct0:c+'%',pct1:d+'%',pctDiff:delta(d-c)+' p.p.',
+ assumptions:'Para '+fmt(closed)+' vagas fechadas, estimamos ao menos '+rate+' profissionais entrevistados por vaga.',
+ people:fmt(people),duration:min+' min',total:fmt(minutes/60)+' h',
+ days:'Isso equivale a '+fmt(days)+' jornadas de 8 horas'+(h||m?' e '+[h?h+' h':'',m?m+' min':''].filter(Boolean).join(' '):'')+'.'}
+ Object.entries(fields).forEach(([id,val])=>$('#'+id).textContent=val)
+}
+render()
+$('#edit').onclick=()=>{all('#fields input').forEach((x,i)=>x.value=nums[i]);$('output').textContent='';dlg.showModal()}
+function save(){render();try{localStorage.setItem(key,JSON.stringify(nums))}catch{}let a=new URLSearchParams();nums.forEach((n,i)=>a.set('hub'+i,n));return location.href.split('#')[0]+'#'+a}
+$('form').onsubmit=e=>{e.preventDefault();let url=save();if(params.has('hub0'))history.replaceState(null,'',url);dlg.close()}
 $('#share').onclick=async()=>{if(!$('form').reportValidity())return;let url=save();try{await navigator.clipboard.writeText(url);$('output').textContent='Link copiado.'}catch{prompt('Copie o link',url)}}
 sync()
