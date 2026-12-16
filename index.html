@@ -1,15 +1,26 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robinho · Motor de Triagem · Minerva Foods</title>
-  <meta name="description" content="Motor de triagem inteligente de candidatos — Minerva Foods" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Projeto Hub • Minerva Foods</title><link rel="icon" href="logo.webp"><link rel="stylesheet" href="style.css">
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-</html>
+<header><button class="home" onclick="go(0)">Projeto Hub <span>2026</span></button><nav aria-label="Capítulos"></nav><div class="tools"><button id="sound" aria-label="Som dos efeitos" title="Som dos efeitos"></button><button id="full" title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button></div></header>
+<main>
+<section id="inicio"><canvas id="sky"></canvas><div class="lights"></div><div class="cover">
+<div class="logo"><img src="logo.webp" alt="Minerva Foods"></div>
+<div class="eyebrow">Atração e Seleção &nbsp; / &nbsp; 2026</div>
+<h1>Projeto Hub</h1>
+<p>O que mudou na seleção da Minerva Foods e o que levamos para 2027.</p>
+<button class="primary" onclick="go(1)">Começar <span>→</span></button></div></section>
+<section id="contexto"><div class="grid"><article><small>01 &nbsp; / &nbsp; Contexto</small>
+<h2>O Hub começou<br>em <em>9 de junho.</em></h2>
+<p>Começamos pelas vagas administrativas e de liderança. A cada nova onda, mais áreas passaram a trabalhar com o mesmo processo de seleção.</p>
+<div class="rule"><b>Primeiras ondas</b>CorpCorp, Negócios Relacionados, Beef Corp, Beef, Logística, Mercado Doméstico Brasil e MBS Brasil.</div>
+<div class="rule"><b>Próxima onda</b>Logística e MBS na América Latina.</div>
+</article><aside><canvas id="earth" width="820" height="820"></canvas><button class="glass world" onclick="go(2)">Mas vamos dominar o mundo! <span>→</span></button></aside></div></section>
+<section id="entregas" class="pale"><div class="wrap"><small>02 &nbsp; / &nbsp; O que fizemos</small><h2>Da abertura da vaga<br>à <em>admissão.</em></h2>
+<div class="grid equal"><article><p>O time de Talent definiu as etapas do processo, os responsáveis e os momentos de acompanhamento.</p><div class="rule"><b>Beef Brasil</b>Automatizamos a abertura de vagas para facilitar o controle do quadro de pessoal.</div><div class="rule"><b>Brasil e Argentina</b>Avançamos nas automações de candidatura, triagem e envio de documentos, com integração ao SAP.</div></article>
+<div class="glass metrics"><div class="row"><b>O Hub em números</b><button id="edit">Editar</button></div><div id="stats"></div></div></div></div></section>
+<section id="time"><div class="wrap"><small>02 &nbsp; / &nbsp; Quem fez acontecer</small><h2>Quem abriu caminho<br><em>para o Hub.</em></h2><div class="grid equal"><div class="glass quote"><p>A Sonia acreditou desde o começo que a gente ia entregar sem churumelas. <span>😂</span></p></div><article class="thanks"><div class="rule"><b>Fernanda</b>Nossa diretora aprovou o projeto e articulou o trabalho entre as áreas.</div><div class="rule"><b>Affonso e os BPs</b>Deram o aval para seguirmos em frente.</div><div class="rule"><b>Grazi</b>Nossa gênia da Gupy, que ajudou a transformar as ideias em automações.</div><div class="rule"><b>Ruth e Lari</b>A Ruth trouxe novas formas de resolver problemas. A Lari fez a diferença em cada frente em que atuou.</div></article></div></div></section>
+<div id="lessons"></div>
+<section id="valores" class="pale"><div class="wrap center"><small>06 &nbsp; / &nbsp; Valores da companhia</small><h2>O que levamos para <em>2027</em></h2><div class="glass cast"><video id="figures" src="media/valores.mp4" autoplay muted playsinline loop aria-label="Três mascotes dos valores da Minerva Foods em movimento"></video><div class="labels"><b>Comprometimento</b><b>Inovação</b><b>Orientação para resultados</b></div></div><p class="end">Em cada vaga, vamos combinar o próximo passo, dar retorno no prazo e liderar pelo exemplo.</p><button id="motion">Pausar animação</button></div></section>
+</main>
+<footer><button id="prev" aria-label="Voltar">←</button><span id="counter"></span><button id="next" aria-label="Avançar">→</button></footer><div id="progress"></div>
+<dialog><form><h3>O Hub em números</h3><div id="fields"></div><p>Os dados ficam salvos neste navegador. Para abrir em outro computador, copie o link com os números.</p><div class="row"><button type="button" onclick="this.closest('dialog').close()">Cancelar</button><button id="share" type="button">Copiar link</button><button class="primary">Salvar</button></div><output></output></form></dialog>
+<script src="app.js"></script><script src="sky.js"></script></body></html>
