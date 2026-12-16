@@ -16,12 +16,21 @@ lessons.forEach(([topic,title,q,files,msg,action],i)=>{
  function finish(){v.pause();box.hidden=true;take.hidden=false;el.scrollIntoView({block:'start'});find('.advance').focus({preventScroll:true})}
  v.onended=()=>j+1<files.length?select(j+1,true):finish();find('.skip').onclick=finish;find('.advance').onclick=()=>go(5+i);find('.take .skip').onclick=()=>{take.hidden=true;box.hidden=false;select(0,true)}
 })
-const pages=all('section'),chapters=['Abertura','Contexto','Entregas','Time','Comunicação','Exemplo','Prioridades','Valores'],names=['Contexto','Entregas','Aprendizados','Valores'],targets=[1,2,4,7]
+const pages=all('section'),chapters=['Abertura','Contexto','Entregas','Time','Comunicação','Exemplo','Prioridades','Valores','Encerramento'],names=['Contexto','Entregas','Aprendizados','Valores'],targets=[1,2,4,7]
 names.forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.dataset.n=['01','02','03–05','06'][i];b.setAttribute('aria-label',x);b.onclick=()=>go(targets[i]);$('nav').append(b)})
+const finaleVideo=$('#finale'), replayBtn=$('#replay')
+function runFinal(){
+ finaleVideo.currentTime=0
+ finaleVideo.muted=!audio
+ replayBtn.textContent='Pausar'
+ finaleVideo.play().catch(()=>{if(current!==8)return;finaleVideo.muted=true;finaleVideo.play().then(()=>{audio=false;soundIcon()}).catch(()=>{replayBtn.textContent='Assistir ao encerramento'})})
+}
+replayBtn.onclick=()=>{if(finaleVideo.ended||finaleVideo.currentTime===0){runFinal();return}if(finaleVideo.paused){finaleVideo.play();replayBtn.textContent='Pausar'}else{finaleVideo.pause();replayBtn.textContent='Continuar'}}
+finaleVideo.onended=()=>{replayBtn.textContent='Rever encerramento'}
 let current=-1,busy=false,audio=true,ctx
 const sound=$('#sound')
 function soundIcon(){sound.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 8'+(audio?'Q20 12 16 16 M19 4Q26 12 19 20':'L22 16 M22 8L16 16')+'"/></svg>';sound.setAttribute('aria-pressed',audio)}
-soundIcon();sound.onclick=()=>{audio=!audio;soundIcon()}
+soundIcon();sound.onclick=()=>{audio=!audio;finaleVideo.muted=!audio;soundIcon()}
 function swoosh(){if(!audio||!window.AudioContext)return;ctx=ctx||new AudioContext();ctx.resume();let n=ctx.createBufferSource(),b=ctx.createBuffer(1,ctx.sampleRate*1.45,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;let f=ctx.createBiquadFilter(),g=ctx.createGain(),t=ctx.currentTime;f.type='lowpass';f.frequency.setValueAtTime(110,t);f.frequency.exponentialRampToValueAtTime(2600,t+.92);f.frequency.exponentialRampToValueAtTime(90,t+1.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.24,t+.87);g.gain.linearRampToValueAtTime(0,t+1.4);n.connect(f).connect(g).connect(ctx.destination);n.start()}
 function go(i){
  if(busy)return;i=(i+pages.length)%pages.length
@@ -32,9 +41,10 @@ function sync(){
  let i=pages.findLastIndex(el=>el.getBoundingClientRect().top<=innerHeight*.46);i=Math.max(0,i)
  if(!reduce&&i===0)$('.logo').style.setProperty('--offset',scrollY*.14+'px')
  if(i===current)return
- current=i;pages.forEach((el,k)=>{el.classList.toggle('shown',k===i);if(i!==k)el.querySelectorAll('video').forEach(v=>v.pause())})
+ current=i;if(i===8){if(reduce){finaleVideo.currentTime=11.8;replayBtn.textContent='Assistir ao encerramento';replayBtn.onclick=()=>{if(finaleVideo.paused){runFinal()}else{finaleVideo.pause();replayBtn.textContent='Rever encerramento'}}}else runFinal()}
+ pages.forEach((el,k)=>{el.classList.toggle('shown',k===i);if(i!==k)el.querySelectorAll('video').forEach(v=>v.pause())})
  all('nav button').forEach((b,k)=>b.classList.toggle('on',i>=targets[k]&&i<(targets[k+1]||8)))
- $('#counter').textContent=['Início','01','02 · A','02 · B','03','04','05','06'][i];$('#prev').disabled=i===0;$('#next').textContent=i===7?'↺':'→';$('#next').ariaLabel=i===7?'Recomeçar':'Avançar';$('#progress').style.width=(i/7*100)+'%';if(i===7&&!reduce&&running)fig.play().catch(()=>{})
+ $('#counter').textContent=['Início','01','02 · A','02 · B','03','04','05','06','Fim'][i];$('#prev').disabled=i===0;$('#next').textContent=i===8?'↺':'→';$('#next').ariaLabel=i===8?'Recomeçar':'Avançar';$('#progress').style.width=(i/8*100)+'%';if(i===7&&!reduce&&running)fig.play().catch(()=>{})
 }
 let running=!reduce;const fig=$('#figures'),motion=$('#motion')
 if(!running){fig.autoplay=false;fig.pause();motion.textContent='Iniciar animação'}
@@ -42,14 +52,14 @@ motion.onclick=()=>{running=!running;running?fig.play():fig.pause();motion.textC
 $('#prev').onclick=()=>go(current-1);$('#next').onclick=()=>go(current+1)
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('#full').title='Use F11 para tela cheia'}}
 if(!document.fullscreenEnabled)$('#full').hidden=true
-addEventListener('keydown',e=>{if($('dialog').open||e.target.tagName==='VIDEO'||e.altKey||e.ctrlKey)return;let k=e.key;if(['ArrowRight','PageDown','ArrowLeft','PageUp','Home','End'].includes(k)){e.preventDefault();go(k==='Home'?0:k==='End'?7:current+(['ArrowRight','PageDown'].includes(k)?1:-1))}})
+addEventListener('keydown',e=>{if($('dialog').open||e.target.tagName==='VIDEO'||e.altKey||e.ctrlKey)return;let k=e.key;if(['ArrowRight','PageDown','ArrowLeft','PageUp','Home','End'].includes(k)){e.preventDefault();go(k==='Home'?0:k==='End'?8:current+(['ArrowRight','PageDown'].includes(k)?1:-1))}})
 addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync)
 let lock=0,total=0
 addEventListener('wheel',e=>{if(reduce||e.ctrlKey||$('dialog').open||innerWidth<=900||!e.deltaY)return
  const r=pages[current].getBoundingClientRect(),dir=Math.sign(e.deltaY)
  if(performance.now()<lock||busy){e.preventDefault();return}
  if(dir>0&&r.bottom>innerHeight+3||dir<0&&r.top< -3)return
- e.preventDefault();total+=e.deltaY;if(Math.abs(total)>38){total=0;lock=performance.now()+950;go(Math.max(0,Math.min(7,current+dir)))}
+ e.preventDefault();total+=e.deltaY;if(Math.abs(total)>38){total=0;lock=performance.now()+950;go(Math.max(0,Math.min(8,current+dir)))}
 },{passive:false})
 const labels=['Vagas trabalhadas','Vagas de liderança','Média de entrevistas','Horas trabalhadas'],key='hub-indicadores-26',dlg=$('dialog')
 let nums=[];try{nums=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
