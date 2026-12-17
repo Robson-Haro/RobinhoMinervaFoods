@@ -23,8 +23,8 @@
 <div class="rule"><b>Brasil e Argentina</b>Avançamos na automação das candidaturas, da triagem e do envio de documentos, com integração ao SAP.</div>
 </article>
 <div class="glass dashboard">
-<div class="row"><strong>Volume de vagas</strong><button id="edit">Editar</button></div>
-<div class="counts"><div><b id="openings"></b>trabalhadas</div><div><b id="closed"></b>fechadas</div><div><b id="leaders"></b>de liderança</div></div>
+<div class="row"><strong>Vagas e admissões</strong><button id="edit">Editar</button></div>
+<div class="counts"><div><b id="openings"></b>vagas<br>trabalhadas</div><div><b id="closed"></b>vagas<br>fechadas</div><div><b id="leaders"></b>vagas de<br>liderança</div><div><b id="admissions"></b>processos admissionais completos</div></div>
 <table aria-label="Comparativo de prazos"><thead><tr><th>Indicador</th><th>Antes do Hub</th><th>Com o Hub</th><th>Variação</th></tr></thead><tbody>
 <tr><th>SLA total médio</th><td id="sla0"></td><td id="sla1"></td><td id="slaDiff"></td></tr>
 <tr><th>Vagas no prazo</th><td id="pct0"></td><td id="pct1"></td><td id="pctDiff"></td></tr>
@@ -40,5 +40,5 @@
 <section id="encerramento" aria-label="O Hub de Seleção deseja a vocês um excelente 2027"><video id="finale" preload="metadata" playsinline src="media/final.mp4" aria-label="Fogos de artifício, aplausos e o logo da Minerva Foods. O Hub de Seleção deseja a vocês um excelente 2027"></video><button id="replay">Rever encerramento</button></section>
 </main>
 <footer><button id="prev" aria-label="Voltar">←</button><span id="counter"></span><button id="next" aria-label="Avançar">→</button></footer><div id="progress"></div>
-<dialog><form><h3>O Hub em números</h3><div id="fields"></div><p>Informe os limites de vagas sem o sinal de +. Os cálculos são automáticos. As alterações ficam neste navegador. Para abrir em outro computador, copie o link com os números.</p><div class="row"><button type="button" onclick="this.closest('dialog').close()">Cancelar</button><button id="share" type="button">Copiar link</button><button class="primary">Salvar</button></div><output></output></form></dialog>
+<dialog><form><h3>O Hub em números</h3><div id="fields"></div><p>Informe os números de vagas e admissões sem o sinal de +. Os cálculos são automáticos. As alterações ficam neste navegador. Para abrir em outro computador, copie o link com os números.</p><div class="row"><button type="button" onclick="this.closest('dialog').close()">Cancelar</button><button id="share" type="button">Copiar link</button><button class="primary">Salvar</button></div><output></output></form></dialog>
 <script src="app.js"></script><script src="sky.js"></script></body></html>
